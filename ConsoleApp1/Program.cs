@@ -1,22 +1,21 @@
 ﻿using System.Collections;
-using System.Diagnostics.CodeAnalysis;
 
-namespace Algorithm
+namespace ConsoleApp1
 {
     internal class Program
     {
         //1
-        public static int ex1(int[] arr, int sum, int i)
+        public static int sumSet(int[] arr, int sum, int ind)
         {
-            if (i == arr.Length)
+            if (ind < 0)
             {
                 return sum;
             }
-            return Math.Max(ex1(arr, sum + arr[i], i + 1), ex1(arr, 0, i + 1));
+            return Math.Max(sumSet(arr, sum + arr[ind], ind - 1), sumSet(arr, 0, ind - 1));
         }
-        public static int ex11(int[] arr)
+        public static int ex1(int[] arr)
         {
-            int sum = ex1(arr, 0, 0);
+            int sum = sumSet(arr, 0, arr.Length - 1);
             int tempSum, s = 0, e = 0;
             for (int i = 0; i < arr.Length; i++)
             {
@@ -34,30 +33,43 @@ namespace Algorithm
             return s;
         }
 
-        //3
-        public int ex3(LinkedList<int> head)
-        {
-            LinkedList<int> temp1 = head;
-            LinkedList<int> temp2 = head;
+        //2
+        //It is exsitinig in another class
 
-            int[,] mat = new int[temp1.Count, temp2.Count];
+        //3
+        public List<int> ex3(LinkedList<int> head)
+        {
+            LinkedListNode<int> temp1 = head.First;
+            LinkedListNode<int> temp2 = head.First;
+
+            int[,] mat = new int[head.Count, head.Count];
             int i = 0;
             int j = 0;
+
             while (temp1 != null)
             {
+                j = 0;
+                temp2 = head.First;
+
                 while (temp2 != null)
                 {
-
-                    if (mat[i - 1, j] < temp2.value)
+                    if (i > 0 && mat[i - 1, j] < temp2.Value)
                     {
-                        mat[i, j++] = temp2.value;
+                        mat[i, j] = temp2.Value;
                     }
-                    temp2 = temp2.next;
-                }
-                temp1 = temp1.next;
-            }
+                    else if (i == 0)
+                    {
+                        mat[i, j] = temp2.Value;
+                    }
 
-            //חלוץ הפתרון
+                    j++;
+                    temp2 = temp2.Next;
+                }
+
+                i++;
+                temp1 = temp1.Next;
+            }
+            List<int> h = new List<int>();
             for (int t = mat.GetLength(1); t > 0; j--)
             {
                 for (int k = 0; k < mat.GetLength(1);)
@@ -68,7 +80,7 @@ namespace Algorithm
                     }
                     if (mat[k, t] != 0)
                     {
-                        List<int> h = new List<int>();
+
                         for (int r = 0; r < mat.GetLength(1); r++)
                         {
                             h.Add(mat[k, r]);
@@ -77,6 +89,7 @@ namespace Algorithm
                 }
 
             }
+            return h;
         }
 
         //4
@@ -101,8 +114,7 @@ namespace Algorithm
         //5
         public int ex5(int n, int t, int s)
         {
-            Math.Max(n - s, n - t) + 1;
-            return Math.Max(t, s) + 1;
+            return Math.Max(n - s, n - t) + 1;
         }
         static void Main(string[] args)
         {
@@ -111,39 +123,3 @@ namespace Algorithm
     }
 
 }
-//using System;
-//using System.Collections;
-//using System.Collections.Generic;
-//using System.Linq;
-//using System.Text;
-//using System.Threading.Tasks;
-
-//namespace Algorithm
-//{
-//    2
-//    internal class ex2
-//    {
-//        public Hashtable hashtable = new();
-//        int temp = 0;
-//        DateTime aalTime;
-
-//        public void Set(int key, int value)
-//        {
-//            this.hashtable.Add(key, value);
-//        }
-//        public int Get(int key)
-//        {
-//            if (this.hashtable.ContainsKey(key) && this.aalTime < this.hashtable.ContainsKey(key).time)
-//                return hashtable.getValue(key);
-//            if (!this.hashtable.ContainsKey(key))
-//                return int.MinValue;
-//            return temp;
-//        }
-//        public void SetAll(int val)
-//        {
-//            temp = val;
-//            aalTime = DateTime.Now;
-//        }
-
-//    }
-//}
